@@ -3,21 +3,46 @@
 @tailwind utilities;
 
 :root {
+  /* ─── Base clara ─────────────────────────────── */
   --canvas: #f4f3ef;
+  --canvas-rgb: 244 243 239;
   --paper: #fbfbf9;
+  --paper-rgb: 251 251 249;
   --white: #ffffff;
   --ink: #141514;
+  --ink-rgb: 20 21 20;
   --ink-muted: #62645e;
   --ink-subtle: #8e918a;
   --line: #dbdbd4;
   --line-dark: #292a27;
   --surface: #e9e8e2;
-  
-  /* Cor de destaque (Accent): Terracota arquitetural moderno */
+
+  /* Pedra: superfícies cinza-quente (hero, bandas, footer) */
+  --stone: #e6e5df;
+  --stone-soft: #ecebe6;
+  --stone-line: #d4d3cb;
+  --stone-strong: #a8a79f;
+
+  /* ─── Base escura (noite) ────────────────────── */
+  --night: #121312;
+  --night-rgb: 18 19 18;
+  --night-raised: #1a1b1a;
+  --night-line: #2a2c28;
+  --night-field: #3e413c;
+  --fog: #c2c5bd;
+  --fog-muted: #aeb2a9;
+  --fog-dim: #5d6059;
+
+  /* ─── Accent: terracota arquitetural ─────────── */
   --accent: #e05326;
+  --accent-rgb: 224 83 38;
   --accent-hover: #c4431a;
   --accent-light: #fbeee9;
   --accent-glow: rgba(224, 83, 38, 0.22);
+
+  /* ─── Movimento (espelhado em src/lib/motion.ts) ─ */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 * {
@@ -25,17 +50,29 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 100px;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   background-color: var(--canvas);
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans), "Inter", system-ui, sans-serif;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 ::selection {
@@ -43,28 +80,89 @@ body {
   color: var(--white);
 }
 
+@layer components {
+  /*
+   * Acento editorial: o trecho em itálico dos títulos.
+   * Instrument Serif tem altura-x menor que a Inter, então compensamos levemente
+   * o tamanho e soltamos o tracking negativo herdado do título.
+   */
+  .serif-accent {
+    font-family: var(--font-serif), Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.07em;
+    letter-spacing: -0.01em;
+  }
+
+  /*
+   * Feedback de pressão para botões primários: scale(0.97) em 160ms ease-out.
+   * Cor muda com hover (só em dispositivos com ponteiro fino, via Tailwind).
+   */
+  .press {
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .press:active {
+      transform: scale(0.97);
+    }
+  }
+}
+
 /* Utilitários visuais do Pentaminó */
 .architectural-grid {
-  background-image: 
+  background-image:
     linear-gradient(90deg, rgba(20, 21, 20, 0.05) 1px, transparent 1px),
     linear-gradient(rgba(20, 21, 20, 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 .architectural-grid-dark {
-  background-image: 
+  background-image:
     linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
-/* Efeito Glow sutil para cards e botões */
-.glow-card {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+/* Barra de progresso do autoplay (movimento constante → linear) */
+@keyframes autoplay-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
-.glow-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 36px -12px rgba(20, 21, 20, 0.08), 0 0 0 1px rgba(224, 83, 38, 0.25);
+.autoplay-progress {
+  transform-origin: left;
+  animation-name: autoplay-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
 }
 
+/* Pulso que percorre o fluxo organizado na cena "Do caos ao sistema" */
+@keyframes flow-pulse {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+.flow-pulse {
+  offset-rotate: 0deg;
+  animation: flow-pulse 5s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-pulse,
+  .animate-ping {
+    animation: none;
+  }
+}

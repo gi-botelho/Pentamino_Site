@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
+import { useLenis } from "lenis/react";
 
 /* Ícone Instagram SVG inline */
 function IconInstagram({ className }: { className?: string }) {
@@ -57,15 +58,17 @@ const SOCIAL_LINKS = [
 ];
 
 export function Footer() {
+  const lenis = useLenis();
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (lenis) lenis.scrollTo(0, { duration: 1.6 });
+    else window.scrollTo({ top: 0 });
   };
 
   return (
-    <footer className="bg-[#e6e5df] text-ink border-t border-[#d4d3cb] pt-16 pb-12">
+    <footer className="bg-stone text-ink border-t border-stone-line pt-16 pb-12">
       <div className="max-w-[1392px] mx-auto px-6 md:px-12">
         {/* Topo do Footer */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 pb-14 border-b border-[#d4d3cb]">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 pb-14 border-b border-stone-line">
           <div className="relative w-44 md:w-56 h-10">
             <Image
               src="/assets/pentamino-logo-claro.svg"

@@ -1,377 +1,273 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowUpRight, ArrowDownRight, RefreshCw, ChevronLeft, ChevronRight } from "lucide-react";
+import { motion, useInView } from "framer-motion";
+import { ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { EASE_OUT } from "@/lib/motion";
+import { PENTAMINOES, bounds } from "@/lib/pentominoes";
+import { IAMark } from "./IAMark";
 
-// As 12 configurações matemáticas oficiais de pentaminós livres
-export const PENTAMINOES = [
-  {
-    letter: "P",
-    name: "ESTRUTURA P",
-    tag: "NÚCLEO PENTAMINÓ (MATRIZ)",
-    coords: [
-      { col: 0, row: 0 },
-      { col: 1, row: 0 },
-      { col: 0, row: 1 },
-      { col: 1, row: 1 },
-      { col: 0, row: 2 },
-    ],
-  },
-  {
-    letter: "F",
-    name: "ESTRUTURA F",
-    tag: "ADAPTAÇÃO ESTRUTURAL",
-    coords: [
-      { col: 1, row: 0 },
-      { col: 2, row: 0 },
-      { col: 0, row: 1 },
-      { col: 1, row: 1 },
-      { col: 1, row: 2 },
-    ],
-  },
-  {
-    letter: "I",
-    name: "ESTRUTURA I",
-    tag: "FLUXO LINEAR CONTÍNUO",
-    coords: [
-      { col: 0, row: 0 },
-      { col: 0, row: 1 },
-      { col: 0, row: 2 },
-      { col: 0, row: 3 },
-      { col: 0, row: 4 },
-    ],
-  },
-  {
-    letter: "L",
-    name: "ESTRUTURA L",
-    tag: "PROGRESSÃO OPERACIONAL",
-    coords: [
-      { col: 0, row: 0 },
-      { col: 0, row: 1 },
-      { col: 0, row: 2 },
-      { col: 0, row: 3 },
-      { col: 1, row: 3 },
-    ],
-  },
-  {
-    letter: "N",
-    name: "ESTRUTURA N",
-    tag: "TRANSIÇÃO EM ESCALA",
-    coords: [
-      { col: 1, row: 0 },
-      { col: 1, row: 1 },
-      { col: 0, row: 2 },
-      { col: 1, row: 2 },
-      { col: 0, row: 3 },
-    ],
-  },
-  {
-    letter: "T",
-    name: "ESTRUTURA T",
-    tag: "CONVERGÊNCIA CENTRAL",
-    coords: [
-      { col: 0, row: 0 },
-      { col: 1, row: 0 },
-      { col: 2, row: 0 },
-      { col: 1, row: 1 },
-      { col: 1, row: 2 },
-    ],
-  },
-  {
-    letter: "U",
-    name: "ESTRUTURA U",
-    tag: "CICLO DE FEEDBACK",
-    coords: [
-      { col: 0, row: 0 },
-      { col: 2, row: 0 },
-      { col: 0, row: 1 },
-      { col: 1, row: 1 },
-      { col: 2, row: 1 },
-    ],
-  },
-  {
-    letter: "V",
-    name: "ESTRUTURA V",
-    tag: "EXPANSÃO ANGULAR",
-    coords: [
-      { col: 0, row: 0 },
-      { col: 0, row: 1 },
-      { col: 0, row: 2 },
-      { col: 1, row: 2 },
-      { col: 2, row: 2 },
-    ],
-  },
-  {
-    letter: "W",
-    name: "ESTRUTURA W",
-    tag: "INTERCONEXÃO MODULAR",
-    coords: [
-      { col: 0, row: 0 },
-      { col: 0, row: 1 },
-      { col: 1, row: 1 },
-      { col: 1, row: 2 },
-      { col: 2, row: 2 },
-    ],
-  },
-  {
-    letter: "X",
-    name: "ESTRUTURA X",
-    tag: "CONEXÃO MULTIDIRECIONAL",
-    coords: [
-      { col: 1, row: 0 },
-      { col: 0, row: 1 },
-      { col: 1, row: 1 },
-      { col: 2, row: 1 },
-      { col: 1, row: 2 },
-    ],
-  },
-  {
-    letter: "Y",
-    name: "ESTRUTURA Y",
-    tag: "BIFURCAÇÃO DECISÓRIA",
-    coords: [
-      { col: 1, row: 0 },
-      { col: 0, row: 1 },
-      { col: 1, row: 1 },
-      { col: 1, row: 2 },
-      { col: 1, row: 3 },
-    ],
-  },
-  {
-    letter: "Z",
-    name: "ESTRUTURA Z",
-    tag: "SINERGIA DE REDE",
-    coords: [
-      { col: 0, row: 0 },
-      { col: 1, row: 0 },
-      { col: 1, row: 1 },
-      { col: 1, row: 2 },
-      { col: 2, row: 2 },
-    ],
-  },
+const STAGE = 340; // Área útil do palco (px)
+const CELL = 56; // Lado de cada quadrado
+const STEP = 60; // Distância entre colunas/linhas (CELL + junta de 4px)
+const GAP = STEP - CELL;
+const AUTOPLAY_MS = 4500;
+
+/**
+ * Montagem inicial: as cinco peças começam soltas e se encaixam na estrutura P.
+ * Atrasos não uniformes — a peça IA (índice 4) chega por último, como protagonista.
+ */
+const SCATTER = [
+  { x: -150, y: -90, rotate: -14 },
+  { x: 130, y: -120, rotate: 10 },
+  { x: -110, y: 130, rotate: 8 },
+  { x: 160, y: 80, rotate: -9 },
+  { x: 30, y: 170, rotate: 18 },
 ];
+const ASSEMBLY_START = 0.55;
+const ASSEMBLY_DELAY = [0, 0.08, 0.15, 0.23, 0.42];
+const ASSEMBLY_DONE_MS = 1900;
 
-const STAGE_SIZE = 280; // Tamanho do canvas em pixels
-const CELL_SIZE = 48;   // Tamanho de cada bloco individual
-const STEP = 52;        // Espaçamento entre colunas/linhas
+const HEADLINE = [
+  { text: "A eficiência começa", serif: false },
+  { text: "na estrutura.", serif: true },
+];
 
 export function Hero() {
   const [index, setIndex] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const [assembled, setAssembled] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const stageInView = useInView(stageRef, { amount: 0.3 });
 
-  // Troca automática a cada 4.5 segundos
   useEffect(() => {
-    if (!isAutoPlaying) return;
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % PENTAMINOES.length);
-    }, 4500);
-    return () => clearInterval(interval);
-  }, [isAutoPlaying]);
+    const t = setTimeout(() => setAssembled(true), ASSEMBLY_DONE_MS);
+    return () => clearTimeout(t);
+  }, []);
+
+  // Autoplay só depois da montagem, fora de interação e com o palco visível.
+  // O timer reinicia a cada troca (manual ou automática), sincronizado com a barra de progresso.
+  const autoplay = assembled && !paused && stageInView;
+  useEffect(() => {
+    if (!autoplay) return;
+    const t = setTimeout(() => setIndex((i) => (i + 1) % PENTAMINOES.length), AUTOPLAY_MS);
+    return () => clearTimeout(t);
+  }, [autoplay, index]);
 
   const current = PENTAMINOES[index];
-
-  // Cálculo de centralização dinâmica para qualquer uma das 12 formas
-  const minCol = Math.min(...current.coords.map((c) => c.col));
-  const maxCol = Math.max(...current.coords.map((c) => c.col));
-  const minRow = Math.min(...current.coords.map((c) => c.row));
-  const maxRow = Math.max(...current.coords.map((c) => c.row));
-
-  const shapeWidth = (maxCol - minCol + 1) * STEP;
-  const shapeHeight = (maxRow - minRow + 1) * STEP;
-
-  const offsetX = (STAGE_SIZE - shapeWidth) / 2 - minCol * STEP;
-  const offsetY = (STAGE_SIZE - shapeHeight) / 2 - minRow * STEP;
+  const b = bounds(current.coords);
+  const offsetX = (STAGE - (b.width * STEP - GAP)) / 2 - b.minCol * STEP;
+  const offsetY = (STAGE - (b.height * STEP - GAP)) / 2 - b.minRow * STEP;
+  const counter = String(index + 1).padStart(2, "0");
 
   return (
-    <section id="inicio" className="relative pt-12 md:pt-20 pb-16 md:pb-24 overflow-hidden bg-[#e6e5df] border-b border-[#d4d3cb]">
+    <section
+      id="inicio"
+      className="relative pt-12 md:pt-20 pb-6 md:pb-8 overflow-hidden bg-stone"
+    >
       <div className="max-w-[1392px] mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
           {/* Copy Principal */}
           <div className="lg:col-span-7 flex flex-col justify-center">
-            {/* Tagline / Eyebrow */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="flex items-center gap-3 text-[11px] font-bold tracking-[0.2em] text-ink-muted uppercase mb-6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ ease: EASE_OUT, duration: 0.6 }}
+              className="flex items-center gap-3 text-[11px] font-bold tracking-[0.2em] text-ink-muted uppercase mb-7"
             >
-              <span className="w-2 h-2 bg-accent shadow-[0_0_8px_var(--accent-glow)] rounded-xs" />
-              <span>ESTRATÉGIA / IA / AUTOMAÇÃO</span>
+              <span className="w-2 h-2 bg-accent rounded-xs" />
+              <span>Estratégia / IA / Automação</span>
             </motion.div>
 
-            {/* Headline de Grande Impacto Responsiva */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-4xl sm:text-6xl lg:text-[5.4rem] font-medium tracking-[-0.05em] leading-[1] text-ink mb-8"
-            >
-              A eficiência começa{" "}
-              <span className="font-normal italic text-ink-subtle hover:text-accent transition-colors duration-500">
-                na estrutura.
-              </span>
-            </motion.h1>
+            {/* Headline: cada linha sobe de dentro de uma máscara */}
+            <h1 className="text-[2.6rem] sm:text-6xl lg:text-[5.4rem] font-medium tracking-[-0.045em] leading-[1] text-ink mb-9">
+              {HEADLINE.map((line, i) => (
+                <span key={line.text} className="block overflow-hidden pb-[0.14em] -mb-[0.14em] pr-[0.1em]">
+                  <motion.span
+                    className={`block ${line.serif ? "serif-accent text-ink-subtle" : ""}`}
+                    initial={{ y: "110%" }}
+                    animate={{ y: 0 }}
+                    transition={{ ease: EASE_OUT, duration: 0.9, delay: 0.1 + i * 0.12 }}
+                  >
+                    {line.text}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
 
-            {/* Descrição */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
+              transition={{ ease: EASE_OUT, duration: 0.6, delay: 0.42 }}
               className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl mb-10"
             >
-              Entendemos a operação da sua empresa, identificamos conexões invisíveis e aplicamos inteligência artificial e tecnologia para transformar processos em resultados concretos.
+              Entendemos a operação da sua empresa, identificamos conexões invisíveis e aplicamos
+              inteligência artificial e tecnologia para transformar processos em resultados concretos.
             </motion.p>
 
-            {/* CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
+              transition={{ ease: EASE_OUT, duration: 0.6, delay: 0.52 }}
               className="flex flex-wrap items-center gap-6 sm:gap-8"
             >
               <Link
                 href="#metodo"
-                className="group inline-flex items-center justify-between gap-10 bg-ink hover:bg-accent text-white px-8 py-5 text-xs font-bold tracking-wider uppercase transition-all duration-300 shadow-sm hover:shadow-lg hover:-translate-y-0.5"
+                className="group inline-flex items-center justify-between gap-10 bg-ink hover:bg-accent text-white px-8 py-5 text-xs font-bold tracking-wider uppercase transition-[background-color,color,transform,box-shadow] duration-300 shadow-sm hover:shadow-lg hover:-translate-y-0.5"
               >
                 <span>Nossa abordagem</span>
-                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
 
               <Link
                 href="#solucoes"
-                className="group inline-flex items-center gap-3 text-xs font-bold tracking-wider uppercase text-ink pb-1 border-b border-[#a8a79f] hover:border-accent hover:text-accent transition-all"
+                className="group inline-flex items-center gap-3 text-xs font-bold tracking-wider uppercase text-ink pb-1 border-b border-stone-strong hover:border-accent hover:text-accent transition-colors"
               >
                 <span>Explorar soluções</span>
-                <ArrowDownRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                <ArrowDownRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </Link>
             </motion.div>
           </div>
 
-          {/* O Palco Visual com as 12 Formas Matemáticas */}
-          <div className="lg:col-span-5 w-full">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative bg-white border border-[#d2d0c6] rounded-none p-5 sm:p-8 flex flex-col justify-between min-h-[460px] sm:min-h-[540px] shadow-lg group overflow-hidden"
-              onMouseEnter={() => setIsAutoPlaying(false)}
-              onMouseLeave={() => setIsAutoPlaying(true)}
-            >
-              {/* Barra Superior do Quadro Responsiva */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between text-[10px] font-bold tracking-[0.16em] text-ink-muted border-b border-[#ecebe6] pb-3 sm:pb-4 gap-2">
-                <span className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-accent rounded-full animate-ping" />
-                  <span className="font-mono">
-                    VARIAÇÃO {String(index + 1).padStart(2, "0")} / 12
-                  </span>
-                </span>
-                <span className="text-ink font-semibold flex items-center gap-1.5 truncate">
-                  <span className="font-mono text-accent">[{current.letter}]</span>
-                  <span>{current.tag}</span>
-                </span>
-              </div>
+          {/* Palco: as 12 estruturas */}
+          <motion.div
+            ref={stageRef}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ ease: EASE_OUT, duration: 0.8, delay: 0.3 }}
+            className="lg:col-span-5 w-full"
+            onPointerEnter={() => setPaused(true)}
+            onPointerLeave={() => setPaused(false)}
+            onFocusCapture={() => setPaused(true)}
+            onBlurCapture={() => setPaused(false)}
+          >
+            {/* Meta */}
+            <div className="flex items-baseline justify-between gap-4 pb-3 font-mono text-[10px] font-bold tracking-[0.16em] text-ink-muted uppercase">
+              <span className="shrink-0 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 bg-accent rounded-full animate-ping" />
+                <span>Variação <span className="text-ink tabular-nums">{counter}</span> / 12</span>
+              </span>
+              <span className="truncate text-ink">
+                <span className="text-accent">[{current.letter}]</span> {current.tag}
+              </span>
+            </div>
 
-              {/* Grid Arquitetural com os 5 Módulos */}
-              <div className="relative flex-1 flex items-center justify-center my-4 sm:my-6 overflow-hidden">
-                {/* Linhas de Grid de Fundo */}
-                <div className="absolute inset-0 architectural-grid opacity-50 pointer-events-none" />
+            {/* Prancha */}
+            <div className="relative aspect-square bg-paper border border-stone-line overflow-hidden">
+              <div className="absolute inset-0 architectural-grid opacity-70 pointer-events-none" />
 
-                {/* Eixo X e Y */}
-                <span className="absolute bottom-1 right-1 text-[9px] font-mono font-bold text-ink-subtle">
-                  [X · MATRIZ]
-                </span>
-                <span className="absolute top-1 left-1 text-[9px] font-mono font-bold text-ink-subtle">
-                  [Y · PROCESSO]
-                </span>
+              {/* Marcas de corte arquitetônicas */}
+              <CropMarks />
 
-                {/* Canvas de Transição Suave Escalonado para Mobile */}
+              <span className="absolute top-3 left-3 text-[9px] font-mono font-bold tracking-wider text-ink-subtle">
+                [Y · PROCESSO]
+              </span>
+              <span className="absolute bottom-3 right-3 text-[9px] font-mono font-bold tracking-wider text-ink-subtle">
+                [X · MATRIZ]
+              </span>
+
+              <div className="absolute inset-0 flex items-center justify-center">
                 <div
-                  className="relative scale-[0.8] sm:scale-100 origin-center transition-transform"
-                  style={{ width: `${STAGE_SIZE}px`, height: `${STAGE_SIZE}px` }}
+                  className="relative scale-[0.78] sm:scale-100"
+                  style={{ width: STAGE, height: STAGE }}
+                  aria-hidden="true"
                 >
-                  {current.coords.map((coord, i) => {
-                    const isAccentSquare = i === 4; // O 5º quadrado simboliza a inteligência
-                    const x = offsetX + coord.col * STEP;
-                    const y = offsetY + coord.row * STEP;
+                  {current.coords.map((c, i) => {
+                    const x = offsetX + c.col * STEP;
+                    const y = offsetY + c.row * STEP;
+                    const s = SCATTER[i];
+                    const isAI = i === 4;
+                    const enterDelay = ASSEMBLY_START + ASSEMBLY_DELAY[i];
 
                     return (
                       <motion.div
                         key={i}
-                        layout
-                        transition={{
-                          type: "spring",
-                          stiffness: 160,
-                          damping: 18,
-                          mass: 0.8,
-                        }}
-                        style={{
-                          left: `${x}px`,
-                          top: `${y}px`,
-                          width: `${CELL_SIZE}px`,
-                          height: `${CELL_SIZE}px`,
-                        }}
-                        className={`absolute rounded-[2px] shadow-sm flex items-center justify-center transition-colors duration-300 ${
-                          isAccentSquare
-                            ? "bg-accent text-white shadow-accent/30"
-                            : "bg-ink text-white/60"
+                        initial={{ x: x + s.x, y: y + s.y, rotate: s.rotate, opacity: 0 }}
+                        animate={{ x, y, rotate: 0, opacity: 1 }}
+                        transition={
+                          assembled
+                            ? { type: "spring", bounce: 0.1, duration: 0.7, delay: i * 0.035 }
+                            : {
+                                type: "spring",
+                                bounce: 0,
+                                duration: 1.1,
+                                delay: enterDelay,
+                                opacity: { ease: EASE_OUT, duration: 0.4, delay: enterDelay },
+                              }
+                        }
+                        style={{ width: CELL, height: CELL }}
+                        className={`absolute left-0 top-0 rounded-[2px] flex items-center justify-center ${
+                          isAI ? "bg-accent text-white shadow-[0_8px_24px_-8px_var(--accent-glow)]" : "bg-ink text-white/50"
                         }`}
                       >
-                        <span className="text-[10px] font-mono font-bold">
-                          {isAccentSquare ? "IA" : `0${i + 1}`}
-                        </span>
+                        {isAI ? (
+                          <IAMark className="text-[24px]" />
+                        ) : (
+                          <span className="text-[10px] font-mono font-bold">{`0${i + 1}`}</span>
+                        )}
                       </motion.div>
                     );
                   })}
                 </div>
               </div>
+            </div>
 
-              {/* Barra Inferior com Controle Manual e Navegação */}
-              <div className="flex items-center justify-between border-t border-[#ecebe6] pt-4">
-                <div>
-                  <p className="text-xs font-semibold text-ink leading-tight">
-                    5 quadrados idênticos.
-                  </p>
-                  <p className="text-[11px] text-ink-muted">
-                    12 possibilidades estruturais.
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-1.5">
+            {/* Índice das 12 letras */}
+            <div
+              role="group"
+              aria-label="Escolher estrutura"
+              className="grid grid-cols-12 border-x border-b border-stone-line bg-paper/60"
+            >
+              {PENTAMINOES.map((p, i) => {
+                const active = i === index;
+                return (
                   <button
+                    key={p.letter}
                     type="button"
-                    onClick={() =>
-                      setIndex((prev) => (prev - 1 + PENTAMINOES.length) % PENTAMINOES.length)
-                    }
-                    className="p-2 border border-[#d2d0c6] hover:bg-[#f4f3ef] hover:text-accent transition-colors text-ink"
-                    aria-label="Variação anterior"
+                    aria-pressed={active}
+                    aria-label={`Estrutura ${p.letter}: ${p.tag.toLowerCase()}`}
+                    onClick={() => setIndex(i)}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") setIndex(i);
+                    }}
+                    className={`relative h-11 font-mono text-[11px] font-bold border-l border-stone-line first:border-l-0 transition-colors duration-150 ${
+                      active ? "text-accent bg-white" : "text-ink-subtle hover:text-ink"
+                    }`}
                   >
-                    <ChevronLeft className="w-3.5 h-3.5" />
+                    {p.letter}
+                    {active && (
+                      <span className="absolute inset-x-0 bottom-0 h-[2px] bg-accent/20 overflow-hidden">
+                        {autoplay ? (
+                          <span
+                            key={`${index}-progress`}
+                            className="autoplay-progress block h-full bg-accent"
+                            style={{ animationDuration: `${AUTOPLAY_MS}ms` }}
+                          />
+                        ) : (
+                          <span className="block h-full bg-accent" />
+                        )}
+                      </span>
+                    )}
                   </button>
+                );
+              })}
+            </div>
 
-                  <span className="font-mono text-[11px] font-bold text-ink px-2">
-                    {String(index + 1).padStart(2, "0")} / 12
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() => setIndex((prev) => (prev + 1) % PENTAMINOES.length)}
-                    className="p-2 border border-[#d2d0c6] hover:bg-[#f4f3ef] hover:text-accent transition-colors text-ink"
-                    aria-label="Próxima variação"
-                  >
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
+            <div className="flex items-center justify-between pt-4">
+              <p className="text-xs text-ink-muted leading-snug">
+                <span className="font-semibold text-ink">5 quadrados idênticos.</span> 12 possibilidades
+                estruturais.
+              </p>
+              <span className="hidden sm:inline font-mono text-[10px] tracking-[0.14em] text-ink-subtle uppercase">
+                Explore as letras
+              </span>
+            </div>
+          </motion.div>
         </div>
 
-        {/* Rodapé da Hero Section */}
-        <div className="mt-14 pt-6 border-t border-[#d4d3cb] flex flex-col sm:flex-row items-center justify-between text-[10px] font-bold tracking-[0.16em] text-ink-subtle gap-4">
+        {/* Rodapé da Hero */}
+        <div className="mt-14 pt-6 border-t border-stone-line flex flex-col sm:flex-row items-center justify-between text-[10px] font-bold tracking-[0.16em] text-ink-subtle gap-4">
           <span>INTELIGÊNCIA APLICADA À OPERAÇÃO</span>
           <span className="flex items-center gap-2">
             DESLIZE PARA EXPLORAR <span aria-hidden="true">↓</span>
@@ -379,5 +275,17 @@ export function Hero() {
         </div>
       </div>
     </section>
+  );
+}
+
+function CropMarks() {
+  const base = "absolute w-3 h-3 border-ink/70 pointer-events-none";
+  return (
+    <>
+      <span className={`${base} top-2 left-2 border-t border-l`} />
+      <span className={`${base} top-2 right-2 border-t border-r`} />
+      <span className={`${base} bottom-2 left-2 border-b border-l`} />
+      <span className={`${base} bottom-2 right-2 border-b border-r`} />
+    </>
   );
 }

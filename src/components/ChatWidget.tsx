@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { EASE_OUT, DURATION } from "@/lib/motion";
 import { MessageSquare, X, Send, Bot, Sparkles, Loader2 } from "lucide-react";
 
 interface Message {
@@ -132,10 +133,10 @@ export function ChatWidget() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 12, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: DURATION.ui, ease: EASE_OUT } }}
+            exit={{ opacity: 0, y: 8, scale: 0.98, transition: { duration: DURATION.uiExit, ease: EASE_OUT } }}
+            style={{ transformOrigin: "bottom right" }}
             className="w-[calc(100vw-32px)] sm:w-[410px] max-w-[410px] h-[520px] max-h-[78vh] bg-paper border border-border-light shadow-2xl flex flex-col mb-3 sm:mb-4 overflow-hidden"
           >
             {/* Topo do Chat */}
@@ -147,7 +148,7 @@ export function ChatWidget() {
                 <div>
                   <h4 className="text-xs font-bold tracking-wider uppercase flex items-center gap-2">
                     <span>Agente Pentaminó</span>
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
                   </h4>
                   <p className="text-[10px] text-ink-subtle font-mono">Processos & Inteligência</p>
                 </div>
@@ -164,7 +165,8 @@ export function ChatWidget() {
             </div>
 
             {/* Lista de Mensagens */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-canvas/40 architectural-grid">
+            <div data-lenis-prevent
+              className="flex-1 p-4 overflow-y-auto space-y-4 bg-canvas/40 architectural-grid">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
@@ -241,6 +243,7 @@ export function ChatWidget() {
 
       {/* Botão Flutuante Disparador */}
       <motion.button
+        type="button"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
