@@ -5,6 +5,7 @@ import { Solutions } from "@/components/Solutions";
 import { ConceptBand } from "@/components/ConceptBand";
 import { Method } from "@/components/Method";
 import { Statement } from "@/components/Statement";
+import { ClosingMarquee } from "@/components/ClosingMarquee";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { ChatWidget } from "@/components/ChatWidget";
@@ -16,10 +17,11 @@ export default function Home() {
       <main id="conteudo" className="flex-1">
         <Hero />
         <Manifesto />
-        <Solutions />
         <ConceptBand />
         <Method />
         <Statement />
+        <Solutions />
+        <ClosingMarquee />
         <ContactSection />
       </main>
       <Footer />

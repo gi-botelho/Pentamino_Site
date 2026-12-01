@@ -4,10 +4,9 @@ import { motion } from "framer-motion";
 
 export function ConceptBand() {
   return (
-    <section id="conceito" className="py-20 bg-[#e7e6df] border-y border-border-light relative overflow-hidden">
+    <section id="conceito" className="py-20 bg-stone border-y border-border-light relative overflow-hidden">
       <div className="max-w-[1392px] mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          
           {/* Label Lateral */}
           <div className="lg:col-span-3 flex flex-col gap-2 text-[10px] font-bold font-mono tracking-[0.18em] text-ink-muted">
             <span className="flex items-center gap-2">
@@ -19,8 +18,9 @@ export function ConceptBand() {
 
           {/* Copy Central de Impacto */}
           <div className="lg:col-span-6 flex flex-col gap-4">
-            <p className="text-xl sm:text-2xl font-normal tracking-[-0.02em] text-ink leading-snug">
-              Na matemática, cinco quadrados idênticos formam exatamente doze estruturas distintas.
+            <p className="text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-ink leading-tight">
+              Cinco quadrados idênticos.{" "}
+              <span className="serif-accent text-ink-subtle">Doze estruturas distintas.</span>
             </p>
             <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
               <strong className="font-semibold text-ink">Na prática, vemos essa mesma oportunidade nos negócios:</strong>{" "}
@@ -46,21 +46,15 @@ export function ConceptBand() {
                       ease: "easeInOut",
                     }}
                     className={`rounded-[1px] ${
-                      i === 4
-                        ? "bg-accent col-span-2"
-                        : i === 0
-                        ? "bg-ink row-span-2"
-                        : "bg-ink-muted"
+                      i === 4 ? "bg-accent col-span-2" : i === 0 ? "bg-ink row-span-2" : "bg-ink-muted"
                     }`}
                   />
                 ))}
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
   );
 }
-

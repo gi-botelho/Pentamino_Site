@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { EASE_OUT } from "@/lib/motion";
 import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
 
 export function ContactSection() {
@@ -52,7 +53,7 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contato" className="py-24 md:py-32 bg-[#141514] text-[#f4f3ef] relative overflow-hidden">
+    <section id="contato" className="pt-20 md:pt-28 pb-24 md:pb-32 bg-night text-canvas relative overflow-hidden">
       {/* Sutil Grid no Fundo */}
       <div className="absolute inset-0 architectural-grid-dark opacity-20 pointer-events-none" />
 
@@ -62,7 +63,7 @@ export function ContactSection() {
           {/* Coluna da Esquerda */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-[10px] font-bold font-mono tracking-[0.2em] text-[#8e918a] uppercase mb-8">
+              <div className="flex items-center gap-2 text-[10px] font-bold font-mono tracking-[0.2em] text-ink-subtle uppercase mb-8">
                 <span className="w-1.5 h-1.5 bg-accent rounded-xs" />
                 <span>05 / CONVERSA INICIAL</span>
               </div>
@@ -71,31 +72,37 @@ export function ContactSection() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="text-4xl sm:text-5xl lg:text-[4.2rem] font-medium tracking-[-0.04em] leading-[1.08] text-[#f4f3ef] mb-6"
+                transition={{ ease: EASE_OUT, duration: 0.6 }}
+                className="text-4xl sm:text-5xl lg:text-[4.2rem] font-medium tracking-[-0.04em] leading-[1.08] text-canvas mb-6"
               >
                 Sua próxima melhoria começa com{" "}
-                <span className="italic font-light text-accent">uma conversa.</span>
+                <span className="serif-accent text-accent">uma conversa.</span>
               </motion.h2>
 
-              <p className="text-base text-[#aeb2a9] leading-relaxed max-w-md font-light mb-12">
+              <p className="text-base text-fog-muted leading-relaxed max-w-md font-light mb-12">
                 Conte-nos sobre o momento da sua operação. Vamos avaliar juntos onde a inteligência artificial e a automação geram o maior retorno.
               </p>
             </div>
 
-            <div className="pt-8 border-t border-[#2a2c28] flex items-center gap-3 text-[10px] font-mono tracking-[0.16em] text-[#8e918a]">
+            <div className="pt-8 border-t border-night-line flex items-center gap-3 text-[10px] font-mono tracking-[0.16em] text-ink-subtle">
               <span className="w-2 h-2 bg-accent rounded-xs" />
               <span>PENTAMINÓ · PROCESSOS INTELIGENTES</span>
             </div>
           </div>
 
           {/* Coluna da Direita - Formulário */}
-          <div className="lg:col-span-7 bg-[#1a1b1a] border border-[#2e302c] p-8 sm:p-12 shadow-2xl">
+          <div className="lg:col-span-7 bg-night-raised border border-night-line p-8 sm:p-12 shadow-2xl">
             {status === "success" ? (
               <div className="py-16 text-center flex flex-col items-center gap-4">
-                <CheckCircle2 className="w-12 h-12 text-accent animate-in zoom-in duration-300" />
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ ease: EASE_OUT, duration: 0.3 }}
+                >
+                  <CheckCircle2 className="w-12 h-12 text-accent" />
+                </motion.div>
                 <h3 className="text-2xl font-semibold text-white">Mensagem Enviada</h3>
-                <p className="text-sm text-[#aeb2a9] max-w-md">{feedback}</p>
+                <p className="text-sm text-fog-muted max-w-md">{feedback}</p>
                 <button
                   type="button"
                   onClick={() => {
@@ -113,7 +120,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="name"
-                      className="block text-[10px] font-mono font-bold tracking-[0.18em] text-[#8e918a] uppercase mb-2"
+                      className="block text-[10px] font-mono font-bold tracking-[0.18em] text-ink-subtle uppercase mb-2"
                     >
                       SEU NOME *
                     </label>
@@ -124,14 +131,14 @@ export function ContactSection() {
                       placeholder="Como podemos te chamar?"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full bg-transparent border-b border-[#3e413c] pb-3 text-base text-white placeholder:text-[#5d6059] focus:outline-none focus:border-accent transition-colors"
+                      className="w-full bg-transparent border-b border-night-field pb-3 text-base text-white placeholder:text-fog-dim focus:outline-none focus:border-accent transition-colors"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-[10px] font-mono font-bold tracking-[0.18em] text-[#8e918a] uppercase mb-2"
+                      className="block text-[10px] font-mono font-bold tracking-[0.18em] text-ink-subtle uppercase mb-2"
                     >
                       SEU E-MAIL PROFISSIONAL *
                     </label>
@@ -142,7 +149,7 @@ export function ContactSection() {
                       placeholder="voce@empresa.com.br"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-transparent border-b border-[#3e413c] pb-3 text-base text-white placeholder:text-[#5d6059] focus:outline-none focus:border-accent transition-colors"
+                      className="w-full bg-transparent border-b border-night-field pb-3 text-base text-white placeholder:text-fog-dim focus:outline-none focus:border-accent transition-colors"
                     />
                   </div>
                 </div>
@@ -150,7 +157,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="company"
-                    className="block text-[10px] font-mono font-bold tracking-[0.18em] text-[#8e918a] uppercase mb-2"
+                    className="block text-[10px] font-mono font-bold tracking-[0.18em] text-ink-subtle uppercase mb-2"
                   >
                     EMPRESA / SEGMENTO
                   </label>
@@ -160,14 +167,14 @@ export function ContactSection() {
                     placeholder="Qual a sua empresa ou segmento de atuação?"
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    className="w-full bg-transparent border-b border-[#3e413c] pb-3 text-base text-white placeholder:text-[#5d6059] focus:outline-none focus:border-accent transition-colors"
+                    className="w-full bg-transparent border-b border-night-field pb-3 text-base text-white placeholder:text-fog-dim focus:outline-none focus:border-accent transition-colors"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-[10px] font-mono font-bold tracking-[0.18em] text-[#8e918a] uppercase mb-2"
+                    className="block text-[10px] font-mono font-bold tracking-[0.18em] text-ink-subtle uppercase mb-2"
                   >
                     SOBRE SUA OPERAÇÃO / DESAFIOS *
                   </label>
@@ -178,7 +185,7 @@ export function ContactSection() {
                     placeholder="Quais gargalos operacionais ou rotinas manuais você gostaria de eliminar?"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full bg-transparent border-b border-[#3e413c] pb-3 text-base text-white placeholder:text-[#5d6059] focus:outline-none focus:border-accent transition-colors resize-none"
+                    className="w-full bg-transparent border-b border-night-field pb-3 text-base text-white placeholder:text-fog-dim focus:outline-none focus:border-accent transition-colors resize-none"
                   />
                 </div>
 
@@ -186,7 +193,7 @@ export function ContactSection() {
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="group w-full flex items-center justify-between bg-white text-ink hover:bg-accent hover:text-white px-8 py-5 text-xs font-bold tracking-wider uppercase transition-all duration-300 disabled:opacity-50"
+                    className="group w-full flex items-center justify-between bg-white text-ink hover:bg-accent hover:text-white px-8 py-5 text-xs font-bold tracking-wider uppercase transition-[background-color,color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-50 disabled:hover:translate-y-0"
                   >
                     {status === "loading" ? (
                       <span className="flex items-center gap-2">
@@ -202,7 +209,7 @@ export function ContactSection() {
                   </button>
 
                   {feedback && (
-                    <p className="mt-4 text-[11px] text-[#8e918a] font-mono leading-relaxed">
+                    <p className="mt-4 text-[11px] text-ink-subtle font-mono leading-relaxed">
                       {feedback}
                     </p>
                   )}
