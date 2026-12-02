@@ -27,38 +27,38 @@ import { AgentVisual, AutomationVisual, StrategyVisual, SystemsVisual } from "./
 const SOLUTIONS = [
   {
     num: "01",
-    title: "Estratégia & Processos",
+    title: "Organização & Processos",
     description:
-      "Diagnóstico profundo, redesenho e estruturação de fluxos operacionais para empresas que buscam clareza, previsibilidade e eficiência antes de qualquer linha de código.",
-    tag: "PENSAR ANTES DE IMPLEMENTAR",
-    highlight: "Clareza operacional",
+      "Antes de qualquer ferramenta, olhamos para a base: fluxos claros, papéis bem definidos e processos padronizados. É o que dá previsibilidade e controle sobre o resultado.",
+    tag: "A BASE DE TUDO",
+    highlight: "Controle da operação",
     Visual: StrategyVisual,
   },
   {
     num: "02",
-    title: "Agentes de Inteligência Artificial",
+    title: "Pentaminó Hub",
     description:
-      "Atendimento, pré-vendas e suporte com agentes autônomos integrados a bases de conhecimento e sistemas reais da sua empresa, operando com contexto e precisão.",
-    tag: "INTELIGÊNCIA COM CONTEXTO",
-    highlight: "Autonomia & conversão",
+      "Nosso CRM para você começar organizado: todos os contatos num só lugar, atendimento automatizado com IA e follow-up que não depende da memória de ninguém. Os módulos se adaptam à sua empresa conforme ela cresce.",
+    tag: "ATENDIMENTO QUE NÃO DEIXA VENDA ESCAPAR",
+    highlight: "Nenhum cliente esquecido",
     Visual: AgentVisual,
   },
   {
     num: "03",
-    title: "Automação de Processos",
+    title: "Automação de rotinas",
     description:
-      "Integrações de ponta a ponta e fluxos automatizados que eliminam tarefas repetitivas e conectam ferramentas sem fricção.",
-    tag: "MENOS ATRITO, MAIS FLUXO",
-    highlight: "Conexão sem fricção",
+      "Aquilo que sua equipe faz à mão todo dia (copiar dados, enviar lembretes, atualizar planilhas) passa a acontecer sozinho, sem erro e sem atraso.",
+    tag: "MENOS TAREFA REPETIDA",
+    highlight: "Tempo de volta para a equipe",
     Visual: AutomationVisual,
   },
   {
     num: "04",
-    title: "Sistemas Sob Medida",
+    title: "Clareza para decidir",
     description:
-      "Aplicações web modernas, portais de clientes e dashboards construídos com arquitetura robusta para acompanhar o crescimento acelerado do seu negócio.",
-    tag: "TECNOLOGIA QUE SE ADAPTA",
-    highlight: "Escalabilidade segura",
+      "Painéis com os números que importam, atualizados em tempo real. E, quando a operação pede, sistemas próprios feitos sob medida.",
+    tag: "NÚMEROS QUE MOSTRAM A VERDADE",
+    highlight: "Decisão com dados",
     Visual: SystemsVisual,
   },
 ];
@@ -190,8 +190,8 @@ function Intro() {
           <span className="serif-accent text-ink-subtle">propósito.</span>
         </h2>
         <p className="text-base text-ink-muted leading-relaxed max-w-xs">
-          Cada solução começa com uma pergunta fundamental:{" "}
-          <span className="font-semibold text-ink">o que pode funcionar melhor na sua operação?</span>
+          Cada frente resolve um problema que já custa dinheiro hoje.{" "}
+          <span className="font-semibold text-ink">Você começa pelo que mais dói.</span>
         </p>
       </div>
 
@@ -312,8 +312,8 @@ function SolutionsStack({ animated }: { animated: boolean }) {
           Tecnologia com <span className="serif-accent text-ink-subtle">propósito.</span>
         </h2>
         <p className="text-base text-ink-muted leading-relaxed max-w-md mb-12">
-          Cada solução começa com uma pergunta fundamental:{" "}
-          <span className="font-semibold text-ink">o que pode funcionar melhor na sua operação?</span>
+          Cada frente resolve um problema que já custa dinheiro hoje.{" "}
+          <span className="font-semibold text-ink">Você começa pelo que mais dói.</span>
         </p>
 
         <div className="flex flex-col gap-6">

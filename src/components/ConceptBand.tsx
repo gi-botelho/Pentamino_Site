@@ -13,7 +13,7 @@ export function ConceptBand() {
               <span className="w-1.5 h-1.5 bg-accent rounded-xs" />
               <span>O CONCEITO</span>
             </span>
-            <span className="text-ink">POR TRÁS DO NOME PENTAMINÓ</span>
+            <span className="text-ink">POR QUE PENTAMINÓ</span>
           </div>
 
           {/* Copy Central de Impacto */}
@@ -23,8 +23,12 @@ export function ConceptBand() {
               <span className="serif-accent text-ink-subtle">Doze estruturas distintas.</span>
             </p>
             <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
-              <strong className="font-semibold text-ink">Na prática, vemos essa mesma oportunidade nos negócios:</strong>{" "}
-              reorganizar conexões, pessoas e ferramentas existentes para abrir novas possibilidades operacionais e de receita.
+              Pentaminó é a figura formada por cinco quadrados iguais, unidos pelos lados. Existem só doze formas
+              possíveis, e é combinando essas peças que se monta o quebra-cabeça.{" "}
+              <strong className="font-semibold text-ink">
+                Escolhemos esse nome porque é assim que enxergamos uma empresa: as peças você já tem (equipe,
+                ferramentas, clientes). Nosso trabalho é encaixá-las do jeito que faz a operação render mais.
+              </strong>
             </p>
           </div>
 

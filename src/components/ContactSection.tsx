@@ -80,13 +80,13 @@ export function ContactSection() {
               </motion.h2>
 
               <p className="text-base text-fog-muted leading-relaxed max-w-md font-light mb-12">
-                Conte-nos sobre o momento da sua operação. Vamos avaliar juntos onde a inteligência artificial e a automação geram o maior retorno.
+                Conte como está sua empresa hoje. Na conversa de diagnóstico, mostramos onde estão os gargalos e por onde começar. O diagnóstico inicial é sem custo e sem compromisso. Atendemos online em todo o Brasil e presencialmente em Leopoldina e região: Cataguases, Muriaé, Juiz de Fora e Ubá.
               </p>
             </div>
 
             <div className="pt-8 border-t border-night-line flex items-center gap-3 text-[10px] font-mono tracking-[0.16em] text-ink-subtle">
               <span className="w-2 h-2 bg-accent rounded-xs" />
-              <span>PENTAMINÓ · PROCESSOS INTELIGENTES</span>
+              <span>LEOPOLDINA · ZONA DA MATA (MG) · ONLINE PARA TODO O BRASIL</span>
             </div>
           </div>
 
@@ -182,7 +182,7 @@ export function ContactSection() {
                     id="message"
                     required
                     rows={3}
-                    placeholder="Quais gargalos operacionais ou rotinas manuais você gostaria de eliminar?"
+                    placeholder="Ex.: vendas paradas há meses, atendimento lento, não sei quais números acompanhar…"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full bg-transparent border-b border-night-field pb-3 text-base text-white placeholder:text-fog-dim focus:outline-none focus:border-accent transition-colors resize-none"
@@ -202,7 +202,7 @@ export function ContactSection() {
                       </span>
                     ) : (
                       <>
-                        <span>Solicitar Diagnóstico Operacional</span>
+                        <span>Quero meu diagnóstico gratuito</span>
                         <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                       </>
                     )}

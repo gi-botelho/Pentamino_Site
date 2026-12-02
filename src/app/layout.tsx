@@ -3,6 +3,8 @@ import { Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
+import { SITE } from "@/lib/site";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -26,29 +28,77 @@ const serif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Pentaminó — Processos Inteligentes | Estratégia, IA e Automação",
-  description:
-    "Estratégia, inteligência artificial, automação e sistemas para empresas mais eficientes. A eficiência começa na estrutura.",
+  metadataBase: new URL(SITE.url),
+  title: SITE.title,
+  description: SITE.description,
   keywords: [
-    "inteligência artificial",
+    "organização de processos",
+    "consultoria de processos",
+    "automação de atendimento",
+    "atendimento automatizado WhatsApp",
+    "CRM para pequenas empresas",
     "automação de processos",
-    "estratégia operacional",
-    "agentes de IA",
-    "sistemas sob medida",
+    "inteligência artificial para empresas",
+    "consultoria empresarial Leopoldina",
+    "Zona da Mata mineira",
+    "Juiz de Fora",
+    "Cataguases",
+    "Muriaé",
     "Pentaminó",
+    "Pentaminó Hub",
   ],
   authors: [{ name: "Pentaminó" }],
+  alternates: { canonical: "/" },
   icons: {
     icon: "/assets/favicon.png?v=4",
     shortcut: "/assets/favicon.png?v=4",
     apple: "/assets/favicon.png?v=4",
   },
   openGraph: {
-    title: "Pentaminó | Processos Inteligentes",
-    description: "A eficiência começa na forma como tudo se conecta.",
+    title: SITE.title,
+    description: SITE.description,
+    url: "/",
+    siteName: SITE.name,
     type: "website",
     locale: "pt_BR",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+  },
+  robots: { index: true, follow: true },
+};
+
+/** "Ficha" da empresa para o Google (dados estruturados schema.org). */
+const ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/assets/Pentamino_Logo_Principal_Preto_Transparente.png`,
+  image: `${SITE.url}/opengraph-image`,
+  description: SITE.description,
+  slogan: SITE.tagline,
+  telephone: SITE.phone,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: SITE.city,
+    addressRegion: SITE.state,
+    addressCountry: "BR",
+  },
+  areaServed: [
+    ...SITE.nearbyCities.map((name) => ({ "@type": "City", name: `${name}, MG` })),
+    { "@type": "AdministrativeArea", name: "Zona da Mata Mineira" },
+    { "@type": "Country", name: "Brasil" },
+  ],
+  sameAs: [...SITE.social],
+  knowsAbout: [
+    "Organização e padronização de processos",
+    "Automação de atendimento",
+    "CRM",
+    "Inteligência artificial aplicada a negócios",
+  ],
 };
 
 export const viewport: Viewport = {
@@ -71,9 +121,15 @@ export default function RootLayout({
         >
           Pular para o conteúdo
         </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+        />
         <MotionProvider>
           <SmoothScroll>{children}</SmoothScroll>
         </MotionProvider>
+        {/* Vercel Web Analytics: visitas, páginas e origem do tráfego, sem cookies (dispensa aviso LGPD) */}
+        <Analytics />
       </body>
     </html>
   );

@@ -34,7 +34,7 @@ function IconWhatsApp({ className }: { className?: string }) {
   );
 }
 
-const WA_URL = `https://wa.me/5532999675801?text=${encodeURIComponent("Olá! Vim pelo site da Pentaminó e gostaria de saber mais sobre os serviços.")}`;
+const WA_URL = `https://wa.me/5532999423833?text=${encodeURIComponent("Olá! Vim pelo site da Pentaminó e gostaria de saber mais sobre os serviços.")}`;
 
 const SOCIAL_LINKS = [
   {
@@ -43,12 +43,7 @@ const SOCIAL_LINKS = [
     href: "https://instagram.com/somospentamino",
     Icon: IconInstagram,
   },
-  {
-    label: "LinkedIn",
-    handle: "@somospentamino",
-    href: "https://linkedin.com/company/somospentamino",
-    Icon: IconLinkedIn,
-  },
+  // LinkedIn: reativar quando a página da empresa existir (ícone IconLinkedIn já está pronto acima)
   {
     label: "WhatsApp",
     handle: "Fale conosco",
@@ -111,7 +106,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} Pentaminó. Todos os direitos reservados.</p>
 
           <p className="hidden md:inline font-semibold text-ink-muted">
-            ESTRUTURAS MAIS INTELIGENTES. OPERAÇÕES MAIS EFICIENTES.
+            PROCESSOS CLAROS. CRESCIMENTO COM CONTROLE.
           </p>
 
           <button

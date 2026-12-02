@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import Link from "next/link";
 
-const WA_NUMBER = "5532999675801";
+const WA_NUMBER = "5532999423833";
 const WA_MESSAGE = encodeURIComponent(
   "Olá! Vim pelo site da Pentaminó e gostaria de saber mais sobre os serviços."
 );
