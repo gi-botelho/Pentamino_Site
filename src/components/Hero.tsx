@@ -30,8 +30,8 @@ const ASSEMBLY_DELAY = [0, 0.08, 0.15, 0.23, 0.42];
 const ASSEMBLY_DONE_MS = 1900;
 
 const HEADLINE = [
-  { text: "A eficiência começa", serif: false },
-  { text: "na estrutura.", serif: true },
+  { text: "Sua empresa está crescendo.", serif: false },
+  { text: "Agora ela precisa de estrutura.", serif: true },
 ];
 
 export function Hero() {
@@ -81,7 +81,7 @@ export function Hero() {
             </motion.div>
 
             {/* Headline: cada linha sobe de dentro de uma máscara */}
-            <h1 className="text-[2.6rem] sm:text-6xl lg:text-[5.4rem] font-medium tracking-[-0.045em] leading-[1] text-ink mb-9">
+            <h1 className="text-[2.4rem] sm:text-[3.4rem] lg:text-[clamp(3.2rem,4.5vw,4.4rem)] font-medium tracking-[-0.045em] leading-[1] text-ink mb-9">
               {HEADLINE.map((line, i) => (
                 <span key={line.text} className="block overflow-hidden pb-[0.14em] -mb-[0.14em] pr-[0.1em]">
                   <motion.span
@@ -102,7 +102,8 @@ export function Hero() {
               transition={{ ease: EASE_OUT, duration: 0.6, delay: 0.42 }}
               className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl mb-10"
             >
-              Entendemos a operação da sua empresa, identificamos conexões invisíveis e aplicamos
+              Receita que não sai do lugar, decisões tomadas no escuro, clientes que se perdem no
+              caminho. A Pentaminó coloca ordem na casa, identifica conexões invisíveis e aplica
               inteligência artificial e tecnologia para transformar processos em resultados concretos.
             </motion.p>
 
@@ -113,18 +114,18 @@ export function Hero() {
               className="flex flex-wrap items-center gap-6 sm:gap-8"
             >
               <Link
-                href="#metodo"
+                href="#contato"
                 className="group inline-flex items-center justify-between gap-10 bg-ink hover:bg-accent text-white px-8 py-5 text-xs font-bold tracking-wider uppercase transition-[background-color,color,transform,box-shadow] duration-300 shadow-sm hover:shadow-lg hover:-translate-y-0.5"
               >
-                <span>Nossa abordagem</span>
+                <span>Quero um diagnóstico</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
 
               <Link
-                href="#solucoes"
+                href="#metodo"
                 className="group inline-flex items-center gap-3 text-xs font-bold tracking-wider uppercase text-ink pb-1 border-b border-stone-strong hover:border-accent hover:text-accent transition-colors"
               >
-                <span>Explorar soluções</span>
+                <span>Como funciona</span>
                 <ArrowDownRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </Link>
             </motion.div>
@@ -268,7 +269,7 @@ export function Hero() {
 
         {/* Rodapé da Hero */}
         <div className="mt-14 pt-6 border-t border-stone-line flex flex-col sm:flex-row items-center justify-between text-[10px] font-bold tracking-[0.16em] text-ink-subtle gap-4">
-          <span>INTELIGÊNCIA APLICADA À OPERAÇÃO</span>
+          <span>ORGANIZAÇÃO, PROCESSOS E TECNOLOGIA PARA EMPRESAS EM CRESCIMENTO</span>
           <span className="flex items-center gap-2">
             DESLIZE PARA EXPLORAR <span aria-hidden="true">↓</span>
           </span>

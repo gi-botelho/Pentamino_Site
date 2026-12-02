@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { EASE_OUT, DURATION } from "@/lib/motion";
-import { MessageSquare, X, Send, Bot, Sparkles, Loader2 } from "lucide-react";
+import { X, Send, Loader2 } from "lucide-react";
 
 interface Message {
   id: string;
@@ -16,14 +16,14 @@ const INITIAL_MESSAGES: Message[] = [
   {
     id: "welcome",
     sender: "bot",
-    text: "Olá! Sou o assistente de inteligência da Pentaminó. Como posso ajudar a analisar ou destravar a operação da sua empresa hoje?",
+    text: "Oi! Eu sou o Mino, assistente da Pentaminó. Me conta: o que mais está travando sua empresa hoje?",
     time: "Agora",
   },
 ];
 
 const SUGGESTIONS = [
   "Como funciona o diagnóstico?",
-  "O que um agente de IA pode fazer na minha empresa?",
+  "O que é o Pentaminó Hub?",
   "Quero agendar uma conversa",
 ];
 
@@ -96,11 +96,13 @@ export function ChatWidget() {
 
       // Resposta simulada elegante quando o webhook do n8n ainda não está conectado
       setTimeout(() => {
-        let reply = "Compreendi o seu interesse. Na Pentaminó, desenhamos a estrutura antes de aplicar tecnologia para garantir que sua operação ganhe velocidade real.";
+        let reply = "Entendi! Na Pentaminó, a gente organiza a operação antes de aplicar tecnologia. Assim ela gera resultado de verdade. Quer marcar um diagnóstico gratuito?";
         if (text.toLowerCase().includes("diagnóstico") || text.toLowerCase().includes("conversa")) {
-          reply = "Perfeito! Você pode preencher o formulário no final da página com seu e-mail corporativo ou deixar seus dados aqui para entrarmos em contato.";
-        } else if (text.toLowerCase().includes("agente")) {
-          reply = "Nossos agentes de IA atuam integrados aos seus bancos de dados e sistemas (ERP, CRM, WhatsApp), realizando triagens, agendamentos e operações sem intervenção humana repetitiva.";
+          reply = "Perfeito! O diagnóstico inicial é gratuito. Preencha o formulário no final da página ou deixe seu contato aqui que a gente fala com você.";
+        } else if (text.toLowerCase().includes("hub")) {
+          reply = "O Pentaminó Hub é o nosso CRM: reúne todos os contatos num só lugar, automatiza o atendimento com IA e garante o follow-up. É o primeiro passo para organizar o atendimento, e os módulos se adaptam à sua empresa.";
+        } else if (text.toLowerCase().includes("agente") || text.toLowerCase().includes(" ia")) {
+          reply = "Nossos agentes de IA atendem seus clientes pelo WhatsApp e pelo site, tiram dúvidas, qualificam o contato e registram tudo no Pentaminó Hub. Nenhum cliente fica sem resposta.";
         }
 
         setMessages((prev) => [
@@ -142,15 +144,13 @@ export function ChatWidget() {
             {/* Topo do Chat */}
             <div className="p-4 bg-ink text-white flex items-center justify-between border-b border-border-dark">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-accent/20 border border-accent flex items-center justify-center">
-                  <Bot className="w-4 h-4 text-accent" />
-                </div>
+                <MinoAvatar className="w-10 h-10 bg-white/95" />
                 <div>
                   <h4 className="text-xs font-bold tracking-wider uppercase flex items-center gap-2">
-                    <span>Agente Pentaminó</span>
+                    <span>Mino</span>
                     <span className="w-2 h-2 rounded-full bg-emerald-400" />
                   </h4>
-                  <p className="text-[10px] text-ink-subtle font-mono">Processos & Inteligência</p>
+                  <p className="text-[10px] text-ink-subtle font-mono">Assistente da Pentaminó</p>
                 </div>
               </div>
 
@@ -172,6 +172,8 @@ export function ChatWidget() {
                   key={msg.id}
                   className={`flex flex-col ${msg.sender === "user" ? "items-end" : "items-start"}`}
                 >
+                  <div className={msg.sender === "bot" ? "flex items-end gap-2 max-w-full" : "contents"}>
+                  {msg.sender === "bot" && <MinoAvatar className="w-8 h-8 shrink-0 bg-white border border-border-light" />}
                   <div
                     className={`max-w-[85%] p-3.5 text-xs sm:text-sm leading-relaxed ${
                       msg.sender === "user"
@@ -181,7 +183,8 @@ export function ChatWidget() {
                   >
                     {msg.text}
                   </div>
-                  <span className="text-[9px] font-mono text-ink-subtle mt-1 px-1">
+                  </div>
+                  <span className={`text-[9px] font-mono text-ink-subtle mt-1 px-1 ${msg.sender === "bot" ? "ml-10" : ""}`}>
                     {msg.time}
                   </span>
                 </div>
@@ -190,7 +193,7 @@ export function ChatWidget() {
               {loading && (
                 <div className="flex items-center gap-2 text-xs text-ink-muted bg-white p-3 border border-border-light w-fit">
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-accent" />
-                  <span className="font-mono text-[11px]">Agente digitando...</span>
+                  <span className="font-mono text-[11px]">Mino digitando...</span>
                 </div>
               )}
 
@@ -247,19 +250,39 @@ export function ChatWidget() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="group relative flex items-center gap-3 bg-ink hover:bg-accent text-white px-5 py-3.5 shadow-2xl transition-colors duration-300 border border-white/10"
-        aria-label="Abrir assistente virtual"
+        className="group relative flex items-center gap-3 bg-ink hover:bg-accent text-white pl-2 pr-5 py-2 shadow-2xl transition-colors duration-300 border border-white/10"
+        aria-label={isOpen ? "Fechar conversa com o Mino" : "Conversar com o Mino, assistente da Pentaminó"}
       >
         <div className="relative">
-          <MessageSquare className="w-4 h-4 text-accent group-hover:text-white transition-colors" />
-          <span className="absolute -top-1 -right-1 w-2 h-2 bg-accent rounded-full animate-ping group-hover:hidden" />
+          <MinoAvatar className="w-10 h-10 bg-white" />
+          {!isOpen && (
+            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-accent rounded-full border-2 border-ink animate-ping group-hover:hidden" />
+          )}
         </div>
-        <span className="text-xs font-bold tracking-wider uppercase font-mono">
-          {isOpen ? "Fechar" : "Falar com IA"}
+        <span className="flex flex-col items-start leading-tight">
+          <span className="text-xs font-bold tracking-wider uppercase font-mono">
+            {isOpen ? "Fechar" : "Falar com o Mino"}
+          </span>
+          {!isOpen && (
+            <span className="text-[10px] text-white/60 group-hover:text-white/85 transition-colors">Tire suas dúvidas</span>
+          )}
         </span>
-        <Sparkles className="w-3.5 h-3.5 text-accent group-hover:text-white transition-colors" />
       </motion.button>
     </div>
   );
 }
 
+/** Mino, o mascote da Pentaminó (GIF animado). */
+function MinoAvatar({ className = "" }: { className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/assets/mino.gif"
+      alt=""
+      aria-hidden="true"
+      width={40}
+      height={40}
+      className={`object-contain p-0.5 ${className}`}
+    />
+  );
+}

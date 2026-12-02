@@ -36,12 +36,12 @@ const EXPAND_END = 0.27;
 const SQUARE_TOP = 8;
 
 const HEADLINE: { text: string; serif?: boolean }[] = [
-  { text: "Não é sobre usar mais tecnologia." },
-  { text: "É sobre fazer tudo funcionar melhor.", serif: true },
+  { text: "Ferramenta nenhuma resolve sozinha." },
+  { text: "O que resolve é tudo funcionar junto.", serif: true },
 ];
 
 const PARAGRAPH =
-  "A tecnologia é apenas o meio. Nosso diferencial está em enxergar conexões operacionais que passam despercebidas, questionar estruturas engessadas e desenhar processos inteligentes e fluidos.";
+  "Crescer rápido deixa marcas: processos improvisados, informação espalhada, cada um fazendo de um jeito. É natural, e tem solução. Primeiro entendemos como sua operação funciona de verdade e damos estrutura ao que precisa. Aí sim a tecnologia passa a trabalhar a seu favor.";
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -206,7 +206,7 @@ function ExpandingManifesto() {
               style={{ opacity: signatureOpacity }}
               className="pt-5 border-t border-night-line flex items-center justify-between text-[10px] font-mono tracking-[0.16em] text-fog-dim"
             >
-              <span>REORGANIZAR É ABRIR POSSIBILIDADES OPERACIONAIS.</span>
+              <span>REORGANIZAR É ABRIR ESPAÇO PARA CRESCER.</span>
               <span className="text-accent text-sm">↗</span>
             </motion.div>
           </div>

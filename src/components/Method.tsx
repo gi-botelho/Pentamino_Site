@@ -26,30 +26,30 @@ const STEPS = [
   {
     num: "01",
     name: "Enxergar",
-    subtitle: "Diagnóstico Operacional",
+    subtitle: "Diagnóstico da operação",
     description:
-      "Mapeamos sua operação atual com olhar cirúrgico: identificamos gargalos invisíveis, retrabalhos constantes e oportunidades de ouro que ferramentas isoladas não conseguem resolver.",
+      "Olhamos de perto como sua empresa funciona no dia a dia: atendimento, vendas, entregas. Mostramos onde está o gargalo e onde o dinheiro está escapando.",
   },
   {
     num: "02",
     name: "Organizar",
-    subtitle: "Arquitetura de Processos",
+    subtitle: "Processos padronizados",
     description:
-      "Repensamos a lógica dos fluxos de trabalho antes de automatizar. Desenhamos a estrutura ideal conectando pessoas, responsabilidades, dados e pontos de decisão.",
+      "Definimos quem faz o quê, como e quando. Processos simples, escritos e iguais para todos, que funcionam mesmo quando você não está olhando.",
   },
   {
     num: "03",
     name: "Implementar",
-    subtitle: "IA & Automação Aplicadas",
+    subtitle: "Tecnologia no lugar certo",
     description:
-      "Conectamos agentes de inteligência artificial, automações robustas e sistemas sob medida diretamente onde geram o maior impacto imediato e redução de atrito.",
+      "Implantamos o Pentaminó Hub, automações e IA onde o retorno é mais rápido. Sem projeto gigante e sem trocar tudo de uma vez.",
   },
   {
     num: "04",
     name: "Evoluir",
-    subtitle: "Acompanhamento Contínuo",
+    subtitle: "Acompanhamento",
     description:
-      "Nenhuma operação é estática. Monitoramos os resultados, refinamos os modelos e ajustamos os fluxos continuamente para acompanhar o crescimento da sua empresa.",
+      "Medimos os resultados com você, ajustamos o que for preciso e ampliamos a estrutura conforme a empresa cresce.",
   },
 ];
 
@@ -86,11 +86,10 @@ function Heading() {
     <>
       <h2 className="text-4xl sm:text-5xl lg:text-[clamp(3rem,4.4vw,4rem)] font-medium tracking-[-0.04em] leading-[1.08] text-ink mb-6">
         Primeiro, <span className="serif-accent text-ink-subtle">entender.</span> <br />
-        Depois, transformar.
+        Depois, organizar.
       </h2>
       <p className="text-base text-ink-muted leading-relaxed max-w-md">
-        O melhor resultado não nasce da contratação de dezenas de ferramentas. Nasce de uma sequência lúcida e
-        disciplinada de decisões estratégicas.
+        Resultado consistente vem de método, não de ferramenta. São quatro etapas, nesta ordem:
       </p>
     </>
   );

@@ -216,7 +216,7 @@ export function AgentVisual({ active }: VisualProps) {
                 className="self-center mt-1 flex items-center gap-2 font-mono text-[9.5px] font-bold tracking-[0.12em] uppercase text-ink border border-dashed border-accent/60 bg-accent/5 px-3 py-1.5"
               >
                 <span className="w-2 h-2 bg-accent" />
-                Lead qualificado · reunião criada no CRM
+                Lead qualificado · registrado no Pentaminó Hub
               </motion.div>
             )}
           </AnimatePresence>

@@ -30,14 +30,14 @@ import { useMinWidth } from "@/lib/useMinWidth";
 type Pos = { x: number; y: number; r?: number };
 
 const FRAGMENTS = [
-  { problem: "WhatsApp sem resposta", solution: "Atendimento com IA 24h" },
-  { problem: "Follow-up esquecido", solution: "Follow-up automático" },
-  { problem: "planilha_final_v3.xlsx", solution: "Dados centralizados" },
-  { problem: "Aprovação manual", solution: "Aprovação em 1 clique" },
-  { problem: "Copia e cola entre sistemas", solution: "Sistemas integrados" },
-  { problem: "E-mail perdido", solution: "Alertas automáticos" },
+  { problem: "Cliente esperando resposta", solution: "Resposta em minutos, 24h" },
+  { problem: "Orçamento sem retorno", solution: "Follow-up automático" },
+  { problem: "planilha_final_v3.xlsx", solution: "Dados num só lugar" },
+  { problem: "Cada um faz de um jeito", solution: "Processo padronizado" },
+  { problem: "Lead que esfriou", solution: "Funil acompanhado" },
+  { problem: "Dono apagando incêndio", solution: "Equipe com rotina clara" },
   { problem: "Retrabalho", solution: "Fluxo único" },
-  { problem: "Relatório no fim do mês", solution: "Painel em tempo real" },
+  { problem: "Relatório no fim do mês", solution: "Números em tempo real" },
 ];
 
 // Posições em % do palco. Profundidade (d) controla a intensidade do parallax.
@@ -152,13 +152,13 @@ function ChaosToSystem() {
           </div>
 
           <h2 className="text-[1.9rem] sm:text-5xl lg:text-[clamp(2.6rem,6.4vh,4.4rem)] font-medium tracking-[-0.045em] leading-[1.06] text-ink max-w-5xl">
-            Mais que automatizar tarefas soltas.
+            Menos incêndio para apagar.
             <span className="block overflow-hidden pb-[0.12em]">
               <motion.span
                 style={{ opacity: closingOpacity, y: closingY }}
                 className="block serif-accent text-ink-subtle"
               >
-                Fazer sentido como sistema integrado.
+                Mais tempo para fazer a empresa crescer.
               </motion.span>
             </span>
           </h2>
@@ -314,8 +314,8 @@ function StaticStatement() {
           <span className="hidden sm:inline font-mono">PENSAMENTO SISTÊMICO</span>
         </div>
         <h2 className="text-3xl sm:text-5xl lg:text-[4.4rem] font-medium tracking-[-0.05em] leading-[1.06] text-ink max-w-5xl mb-14">
-          Mais que automatizar tarefas soltas. <br />
-          <span className="serif-accent text-ink-subtle">Fazer sentido como sistema integrado.</span>
+          Menos incêndio para apagar. <br />
+          <span className="serif-accent text-ink-subtle">Mais tempo para fazer a empresa crescer.</span>
         </h2>
         <ul className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {FRAGMENTS.map((f) => (
